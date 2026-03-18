@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Practica JWT con Next.js
 
-## Getting Started
+Aplicacion con:
+- Login con formulario (shadcn/ui)
+- Endpoint API que valida credenciales y firma JWT
+- Persistencia de sesion con cookie `httpOnly`
+- Ruta privada `/dashboard`
+- Logout eliminando token
 
-First, run the development server:
+## Credenciales de prueba
 
+- Usuario: `admin@tomates.com`
+- Contrasena: `1234`
+
+## Paso a paso en local
+
+1. Instala dependencias:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Crea variables de entorno:
+```bash
+cp .env.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. En `.env.local` define:
+```env
+JWT_SECRET=un_secreto_largo_y_unico
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Arranca la aplicacion:
+```bash
+npm run dev
+```
 
-## Learn More
+5. Abre `http://localhost:3000` (redirige a `/login`).
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura principal
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/login/page.tsx`: pantalla de login
+- `app/dashboard/page.tsx`: pagina privada protegida
+- `app/api/login/route.ts`: autenticacion y JWT
+- `app/api/logout/route.ts`: cierre de sesion
+- `components/login-form.tsx`: formulario con shadcn/ui
+- `components/logout-button.tsx`: boton de logout
+- `lib/auth.ts`: utilidades JWT y usuario de prueba
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Paso a paso para desplegar en Vercel
 
-## Deploy on Vercel
+1. Sube el proyecto a GitHub/GitLab/Bitbucket.
+2. Entra en [Vercel](https://vercel.com) y pulsa `Add New Project`.
+3. Importa tu repositorio.
+4. En `Environment Variables` agrega:
+   - `JWT_SECRET` con el mismo valor (o uno nuevo seguro para produccion).
+5. Pulsa `Deploy`.
+6. Comprueba:
+   - `/login` funciona.
+   - Login correcto redirige a `/dashboard`.
+   - Sin token, `/dashboard` redirige a `/login`.
+   - `Cerrar sesion` vuelve a `/login`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Entrega
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Entrega la URL publica de Vercel (ejemplo: `https://tu-proyecto.vercel.app`).
